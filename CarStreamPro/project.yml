@@ -1,0 +1,40 @@
+name: CarStreamPro
+options:
+  bundleIdPrefix: com.carstreampro
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  CarStreamPro:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: CarPlay
+    info:
+      path: Config/Info.plist
+    entitlements:
+      path: Config/CarStreamPro.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.carstreampro.app
+        INFOPLIST_FILE: Config/Info.plist
+    dependencies:
+      - target: BroadcastExtension
+
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastExtension
+    info:
+      path: BroadcastExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.carstreampro.app.BroadcastExtension
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
