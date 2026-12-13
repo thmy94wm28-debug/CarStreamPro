@@ -1,6 +1,8 @@
 import SwiftUI
 import AVFoundation
-
+import SwiftUI
+import AVFoundation
+import CarPlay
 @main
 struct CarStreamProApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
