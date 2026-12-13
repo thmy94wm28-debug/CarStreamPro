@@ -9,11 +9,18 @@ struct RecordingsLibraryView: View {
         NavigationStack {
             Group {
                 if recorderManager.recordings.isEmpty {
-                    ContentUnavailableView(
-                        "Nuk ka regjistrime",
-                        systemImage: "video.slash",
-                        description: Text("Regjistrimet tuaja të ekranit do të shfaqen këtu.")
-                    )
+                    VStack(spacing: 12) {
+                        Image(systemName: "video.slash")
+                            .font(.system(size: 44))
+                            .foregroundStyle(.secondary)
+                        Text("Nuk ka regjistrime")
+                            .font(.headline)
+                        Text("Regjistrimet tuaja të ekranit do të shfaqen këtu.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding()
+                } else {
                 } else {
                     List {
                         ForEach(recorderManager.recordings) { item in
